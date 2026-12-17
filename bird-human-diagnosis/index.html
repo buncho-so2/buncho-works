@@ -58,7 +58,7 @@ h1 { margin:12px 0 8px; font-size:clamp(25px,7vw,34px); line-height:1.35; letter
 .report { text-align:left; margin-top:22px; padding:22px 18px; border:1px solid #e8d8c8; border-radius:18px; background:linear-gradient(160deg,#fffdf8,#fff8f0); }
 .report-top { display:flex; justify-content:space-between; gap:10px; align-items:center; border-bottom:1px dashed #d9c8b8; padding-bottom:12px; }
 .report-id { color:#a58c79; font-size:11px; letter-spacing:.12em; font-weight:800; }
-.stamp { border:1px solid #c98e8c; color:#bd7777; border-radius:5px; padding:4px 8px; font-size:10px; font-weight:800; transform:rotate(-4deg); }
+.stamp { border:1px solid #c98e8c; color:#bd7777; border-radius:5px; padding:4px 8px; font-size:10px; font-weight:800; transform:rotate(-4deg); white-space:nowrap; flex-shrink:0; }
 .result-name { text-align:center; font-size:25px; line-height:1.45; margin:20px 0 8px; }
 .rank { text-align:center; display:inline-block; margin:0 auto 18px; padding:7px 13px; border-radius:99px; background:#f4e7d9; color:#80665a; font-size:12px; font-weight:800; }
 .center { text-align:center; }
@@ -169,12 +169,13 @@ function renderResult(){
   const resultKey = answers.slice(0,3).join("");
   const result = results[resultKey];
   const rank = rankData[answers[3]];
+  const reportNumbers = {AAA:"01",AAB:"02",ABA:"03",ABB:"04",BAA:"05",BAB:"06",BBA:"07",BBB:"08"};
   app.innerHTML = `
     <section class="card">
       <div class="eyebrow">BUNCHO RESEARCH INSTITUTE</div>
       <div class="bird-wrap" aria-hidden="true"><span class="bird">(•ө•)</span><span class="spark one">✦</span><span class="spark two">✧</span></div>
       <div class="report">
-        <div class="report-top"><span class="report-id">HUMAN OBSERVATION REPORT / No.${String(parseInt(resultKey,2)+1).padStart(2,"0")}</span><span class="stamp">査定済</span></div>
+        <div class="report-top"><span class="report-id">HUMAN OBSERVATION REPORT / No.${reportNumbers[resultKey]}</span><span class="stamp">査定済</span></div>
         <div class="center"><div class="section-label">調査対象の分類結果</div></div>
         <h2 class="result-name">${result.name}</h2>
         <div class="center"><span class="rank">評価ランク：${rank.rank}</span></div>
