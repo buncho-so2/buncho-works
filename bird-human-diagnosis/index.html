@@ -197,9 +197,13 @@ function renderResult(){
   document.getElementById("share").addEventListener("click",shareResult);
 }
 
-function shareToX(){
+function buildShareText(){
   const result = results[answers.slice(0,3).join("")];
-  const text = `文鳥研究所による私の査定結果は「${result.name}」でした！評価ランクは「${rankData[answers[3]].rank}」。 #文鳥による人類観察報告書`;
+  return `文鳥研究所による私の査定結果は「${result.name}」でした！評価ランクは「${rankData[answers[3]].rank}」。 #文鳥による人類観察報告書`;
+}
+
+function shareToX(){
+  const text = buildShareText();
   const intentUrl = new URL("https://twitter.com/intent/tweet");
   intentUrl.searchParams.set("text", text);
   intentUrl.searchParams.set("url", location.href);
@@ -207,8 +211,7 @@ function shareToX(){
 }
 
 async function shareResult(){
-  const result = results[answers.slice(0,3).join("")];
-  const text = `文鳥研究所による私の査定結果は「${result.name}」でした！評価ランクは「${rankData[answers[3]].rank}」。 #文鳥による人類観察報告書`;
+  const text = buildShareText();
   const data = {title:"文鳥による人類観察報告書",text,url:location.href};
   if(navigator.share){
     try { await navigator.share(data); } catch(error) { if(error.name !== "AbortError") fallbackCopy(text); }
