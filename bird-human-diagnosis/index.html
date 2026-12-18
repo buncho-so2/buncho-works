@@ -188,16 +188,30 @@ function renderResult(){
       </div>
       <p class="note">本報告書は文鳥研究所独自の基準による娯楽目的の査定です。人間としての価値を決めるものではありません。</p>
       <button class="btn primary" id="retry">もう一度観察を受ける</button>
-      <button class="btn" id="share">結果をシェアする</button>
+      <button class="btn" id="share-x">𝕏 でシェアする</button>
+      <button class="btn" id="share">その他の方法でシェアする</button>
       <p class="footer">BUNCHO RESEARCH INSTITUTE · EST. TODAY</p>
     </section>`;
   document.getElementById("retry").addEventListener("click",renderStart);
+  document.getElementById("share-x").addEventListener("click",shareToX);
   document.getElementById("share").addEventListener("click",shareResult);
 }
 
-async function shareResult(){
+function buildShareText(){
   const result = results[answers.slice(0,3).join("")];
-  const text = `文鳥研究所による私の査定結果は「${result.name}」でした！評価ランクは「${rankData[answers[3]].rank}」。 #文鳥による人類観察報告書`;
+  return `文鳥研究所による私の査定結果は「${result.name}」でした！評価ランクは「${rankData[answers[3]].rank}」。 #文鳥による人類観察報告書`;
+}
+
+function shareToX(){
+  const text = buildShareText();
+  const intentUrl = new URL("https://twitter.com/intent/tweet");
+  intentUrl.searchParams.set("text", text);
+  intentUrl.searchParams.set("url", location.href);
+  window.open(intentUrl.toString(), "_blank", "noopener,noreferrer");
+}
+
+async function shareResult(){
+  const text = buildShareText();
   const data = {title:"文鳥による人類観察報告書",text,url:location.href};
   if(navigator.share){
     try { await navigator.share(data); } catch(error) { if(error.name !== "AbortError") fallbackCopy(text); }
